@@ -6,6 +6,14 @@
         android:icon="@drawable/ic_volume"
         android:label="Volume Tile">
 
+        <!-- Invisible bridge activity to collapse notification shade & show volume UI -->
+        <activity
+            android:name=".VolumeTriggerActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- Quick Settings Tile Service Only (No App Drawer Icon) -->
         <service
             android:name=".VolumeTileService"
