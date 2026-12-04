@@ -4,20 +4,9 @@
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_volume"
-        android:label="Volume Tile"
-        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+        android:label="Volume Tile">
 
-        <!-- Optional helper screen to guide the user on setup -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- Quick Settings Tile Service -->
+        <!-- Quick Settings Tile Service Only (No App Drawer Icon) -->
         <service
             android:name=".VolumeTileService"
             android:exported="true"
