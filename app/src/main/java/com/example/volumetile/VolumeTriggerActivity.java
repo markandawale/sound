@@ -13,14 +13,15 @@ public class VolumeTriggerActivity extends Activity {
 
         AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (audioManager != null) {
-            audioManager.adjustStreamVolume(
-                    AudioManager.STREAM_MUSIC,
+            // USE_DEFAULT_STREAM_TYPE lets Android automatically choose the active stream
+            // (in-call volume during calls, alarm when ringing, media when playing, or ringtone when idle)
+            audioManager.adjustSuggestedStreamVolume(
                     AudioManager.ADJUST_SAME,
+                    AudioManager.USE_DEFAULT_STREAM_TYPE,
                     AudioManager.FLAG_SHOW_UI
             );
         }
 
-        // Immediately close this invisible activity without animation
         finish();
         overridePendingTransition(0, 0);
     }
