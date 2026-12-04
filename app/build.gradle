@@ -4,18 +4,26 @@ plugins {
 
 android {
     namespace 'com.example.volumetile'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
-        applicationId 'com.example.volumetile'
-        minSdk 23
-        targetSdk 35
+        applicationId "com.example.volumetile"
+        minSdk 24
+        targetSdk 34
         versionCode 1
-        versionName '1.0'
+        versionName "1.0"
     }
 
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
     }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
 }
