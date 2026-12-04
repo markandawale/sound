@@ -3,10 +3,11 @@
 
     <application
         android:allowBackup="true"
-        android:label="Sound"
-        android:supportsRtl="true"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        android:icon="@drawable/ic_volume"
+        android:label="Volume Tile"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
+        <!-- Optional helper screen to guide the user on setup -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -16,16 +17,18 @@
             </intent-filter>
         </activity>
 
+        <!-- Quick Settings Tile Service -->
         <service
             android:name=".VolumeTileService"
-            android:label="Volume"
+            android:exported="true"
             android:icon="@drawable/ic_volume"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
-            android:exported="true">
+            android:label="Volume"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
 
     </application>
+
 </manifest>
