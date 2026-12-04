@@ -1,7 +1,7 @@
 package com.example.volumetile;
 
-import android.content.Context;
-import android.media.AudioManager;
+import android.app.PendingIntent;
+import android.content.Intent;
 import android.os.Build;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
@@ -22,24 +22,21 @@ public class VolumeTileService extends TileService {
     public void onClick() {
         super.onClick();
 
-        // Trigger the native system volume slider UI without changing volume level
-        AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
-        if (audioManager != null) {
-            audioManager.adjustStreamVolume(
-                    AudioManager.STREAM_MUSIC,
-                    AudioManager.ADJUST_SAME,
-                    AudioManager.FLAG_SHOW_UI
-            );
-        }
+        Intent intent = new Intent(this, VolumeTriggerActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
 
-        // Collapse the notification shade on Android 12+ so you can immediately see & drag the slider
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            try {
-                // Closing the panel ensures the system volume overlay isn't hidden behind quick settings
-                android.content.Intent closeIntent = new android.content.Intent(android.content.Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
-                sendBroadcast(closeIntent);
-            } catch (Exception ignored) {
-            }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            // Android 14+ requires a PendingIntent to collapse the shade
+            PendingIntent pendingIntent = PendingIntent.getActivity(
+                    this,
+                    0,
+                    intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+            startActivityAndCollapse(pendingIntent);
+        } else {
+            // Android 7 to Android 13
+            startActivityAndCollapse(intent);
         }
     }
 }
